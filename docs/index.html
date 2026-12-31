@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AvioWeave Rigging demo</title>
+<meta name="description" content="A plain colored-box rig showing AvioWeave Rigging's three primitives: a fifth-wheel hinge, independent front/rear steering axle groups, and a boom/stick/bucket kinematic chain.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AvioWeave Rigging">
+<meta property="og:description" content="Hinge joint, linked axle group (N groups), and kinematic chain primitives, driving a plain colored-box rig.">
+<meta property="og:url" content="https://avioweave.github.io/rigging/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AvioWeave Rigging">
+<meta name="twitter:description" content="Hinge joint, linked axle group (N groups), and kinematic chain primitives, driving a plain colored-box rig.">
+<link rel="stylesheet" href="demo.css">
+<script type="importmap">{ "imports": {
+  "three": "./vendor/three.module.min.js",
+  "three/addons/": "./vendor/addons/",
+  "@avioweave/rigging": "./vendor/rigging/index.js",
+  "@avioweave/rigging/three-adapter": "./vendor/rigging/three-adapter.js"
+} }</script>
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+</head>
+<body>
+<header>
+  <h1>AvioWeave Rigging <small>demo</small></h1>
+  <p class="lede">This is a math library, not a visual showcase — plain colored boxes stand in for a real
+    chassis/trailer/boom so the three joint primitives are visibly doing the work.
+    Drag to orbit, scroll to zoom. <a href="https://github.com/avioweave/rigging#readme">How to use it</a></p>
+</header>
+<main>
+  <figure class="view" id="view">
+    <canvas id="scene" tabindex="0" aria-label="3D view of the rig"></canvas>
+    <p class="nogl" hidden>This browser can't draw 3D (no WebGL 2), so the rig can't be shown.</p>
+  </figure>
+  <aside class="side">
+    <fieldset class="grp">
+      <legend>Hinge joint — fifth wheel (tractor/trailer yaw)</legend>
+      <label>Articulation <input type="range" id="articulation" min="-60" max="60" step="1" value="0"> <span id="articulationOut"></span></label>
+      <p class="note">One <code>HingeJoint</code>, applied via <code>applyHingeJoint</code>.</p>
+    </fieldset>
+    <fieldset class="grp">
+      <legend>Linked axle groups — independent front/rear steering</legend>
+      <label>Front axle <input type="range" id="frontSteer" min="-35" max="35" step="1" value="0"> <span id="frontSteerOut"></span></label>
+      <label>Trailer rear axle (tillerman) <input type="range" id="rearSteer" min="-35" max="35" step="1" value="0"> <span id="rearSteerOut"></span></label>
+      <p class="note">Two independent groups in one <code>AxleGroupRegistry</code> — move one, the other never moves.</p>
+    </fieldset>
+    <fieldset class="grp">
+      <legend>Kinematic chain — boom / stick / bucket</legend>
+      <label>Boom <input type="range" id="boom" min="-90" max="90" step="1" value="30"> <span id="boomOut"></span></label>
+      <label>Stick <input type="range" id="stick" min="-150" max="10" step="1" value="-60"> <span id="stickOut"></span></label>
+      <label>Bucket <input type="range" id="bucket" min="-110" max="60" step="1" value="-30"> <span id="bucketOut"></span></label>
+      <p class="note">One <code>KinematicChain</code>, driven by a single <code>setChainAngles</code> call.</p>
+    </fieldset>
+  </aside>
+</main>
+<footer>
+  <a href="https://github.com/avioweave/rigging">avioweave/rigging on GitHub</a> ·
+  <a href="https://github.com/avioweave">AvioWeave</a>
+</footer>
+<script type="module" src="demo.js"></script>
+</body>
+</html>
