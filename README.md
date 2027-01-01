@@ -155,11 +155,20 @@ the behavior contract each export is held to.
   `createAxleGroupRegistry`, with the existing isolation test re-run against
   the migrated version to confirm no regression. See that repo's README for
   the exact before/after and commit.
+- **`avioweave/heavy-equipment`** — the excavator's and backhoe loader's
+  boom→stick arm chains (`buildArmChain` in `src/build.js`) now build a real
+  `KinematicChain` from this package and drive it via `setChainAngles`,
+  replacing the hand-rolled per-pivot Euler assignment this package's own
+  kinematic-chain primitive was written to generalize. A segment can still
+  carry a fixed `staticRotation` composed on top of its hinge (via this
+  package's `quatFromAxisAngle`/`quatMultiply`) for a link that needs a
+  constant mount orientation, e.g. the backhoe's backward-stowing boom — see
+  that repo's README and test suite for the exact migration and the
+  quaternion-composition proof it's bit-for-bit identical to the
+  pre-migration behavior.
 
 ## Repos that should migrate next
 
-- **`avioweave/heavy-equipment`** — boom/bucket articulation (excavator,
-  crane, wheel loader Z-bar) to the kinematic-chain primitive.
 - **`avioweave/watercraft`**, **`avioweave/road-work`**, **`avioweave/automobiles`**
   — audit each for ad hoc trailer-hitch/tow-joint code and migrate if found;
   otherwise this is the default implementation the next trailer-equipped
